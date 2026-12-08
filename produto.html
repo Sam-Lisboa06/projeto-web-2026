@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Porta-chaves personalizado impresso em 3D: escolhe o material, a cor e o texto a gravar." />
+    <title>Porta-chaves com nome · MotaPrints</title>
+    <link
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="js/menu.js" defer></script>
+  </head>
+
+  <body
+    class="bg-slate-50 text-slate-900 font-['Source_Sans_3',sans-serif] antialiased"
+  >
+    <!-- cabeçalho -->
+     <header class="sticky top-0 z-10 bg-blue-50 border-b border-slate-200">
+      <div
+        class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:grid md:grid-cols-[1fr_auto_1fr]"
+      >
+        <a href="index.html" class="flex w-fit items-center">
+        <img src="img/logo_motaprints.png" alt="MotaPrints" class="h-20 w-auto sm:h-22">
+        </a>
+          
+ 
+        <button
+          type="button"
+          id="menu-botao"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          class="md:hidden rounded border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        >
+          <span id="menu-icone" aria-hidden="true">☰</span> Menu
+        </button>
+ 
+        <div id="menu-principal" class="hidden w-full md:contents">
+  <nav aria-label="Principal" class="md:justify-self-center">
+    <ul class="flex flex-col md:flex-row gap-1 text-sm border-t border-slate-200 pt-3 md:border-0 md:pt-0">
+      <li>
+        <a href="index.html" 
+           class="block rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Início</a>
+      </li>
+      <li>
+        <a href="catalogo.html" aria-current="page"
+           class="block rounded px-3 py-1.5 bg-blue-50 text-blue-800 font-semibold">Catálogo</a>
+      </li>
+      <li>
+        <a href="sobre-nos.html"
+           class="block rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Sobre nós</a>
+      </li>
+      <li>
+        <a href="contactos.html"
+           class="block rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Contactos</a>
+      </li>
+    </ul>
+  </nav>
+
+  <nav aria-label="Pedidos e conta" class="md:justify-self-end">
+    <ul class="flex flex-col md:flex-row md:items-center gap-1 text-sm">
+      <li>
+        <a href="pedido-especial.html"
+           class="block rounded px-3 py-1.5 bg-blue-700 text-white font-semibold hover:bg-blue-800">Pedir peça especial</a>
+      </li>
+      <li>
+  <a href="carrinho.html"
+     class="flex items-center gap-2 rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1" />
+            <circle cx="18" cy="20" r="1" />
+            <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" />
+          </svg>
+          <span class="md:sr-only">Carrinho</span>
+          </a>
+        </li>
+      <li>
+      <a href="entrar.html"
+          class="flex items-center gap-2 rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+          </svg>
+        <span class="md:sr-only">Entrar</span>
+      </a>
+    </li>
+      
+    </ul>
+  </nav>
+</div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <nav aria-label="Trilho de navegação" class="text-sm text-slate-500">
+        <a href="index.html" class="hover:underline">Início</a>
+        <span aria-hidden="true"> › </span>
+        <a href="catalogo.html" class="hover:underline">Catálogo</a>
+        <span aria-hidden="true"> › </span>
+        <span aria-current="page">Porta-chaves com nome</span>
+      </nav>
+
+      <!-- Exemplo de produto: trocar pelos dados reais -->
+      <article class="mt-4 grid gap-8 lg:grid-cols-2">
+        <!-- Fotos -->
+        <div>
+          <div class="aspect-square rounded-lg bg-slate-200 flex items-center justify-center text-slate-500">Foto principal</div>
+          <div class="mt-3 grid grid-cols-4 gap-3">
+            <div class="aspect-square rounded bg-slate-200 flex items-center justify-center text-xs text-slate-500">Foto 1</div>
+            <div class="aspect-square rounded bg-slate-200 flex items-center justify-center text-xs text-slate-500">Foto 2</div>
+            <div class="aspect-square rounded bg-slate-200 flex items-center justify-center text-xs text-slate-500">Foto 3</div>
+            <div class="aspect-square rounded bg-slate-200 flex items-center justify-center text-xs text-slate-500">Foto 4</div>
+          </div>
+        </div>
+
+        <!-- Informação e opções de compra -->
+        <div class="flex flex-col gap-5">
+          <div>
+            <h1 class="font-['Sora',sans-serif] text-3xl font-bold tracking-tight">Porta-chaves com nome</h1>
+            <p class="mt-2 text-2xl font-semibold text-blue-700">4,50 €</p>
+          </div>
+          <p class="max-w-prose text-slate-700">
+            Porta-chaves impresso em 3D com o nome que escolheres. Indica o
+            material, a cor e o texto a gravar e nós tratamos do resto.
+          </p>
+
+          <!-- Mais tarde: action para o carrinho (PHP) -->
+          <form action="#" method="post" class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1">
+                <label for="material" class="font-semibold">Material</label>
+                <select id="material" name="material" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <option value="pla">PLA</option>
+                  <option value="petg">PETG</option>
+                  <option value="tpu">TPU</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cor" class="font-semibold">Cor</label>
+                <select id="cor" name="cor" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <option value="preto">Preto</option>
+                  <option value="branco">Branco</option>
+                  <option value="azul">Azul</option>
+                  <option value="vermelho">Vermelho</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="texto" class="font-semibold">Texto a gravar</label>
+              <input id="texto" name="texto" type="text" maxlength="20" placeholder="ex.: Miguel" class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
+              <p class="text-sm text-slate-500">Até 20 caracteres.</p>
+            </div>
+            <div class="flex flex-col gap-1 sm:w-32">
+              <label for="quantidade" class="font-semibold">Quantidade</label>
+              <input id="quantidade" name="quantidade" type="number" min="1" max="20" value="1" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
+            </div>
+            <button
+              type="submit"
+              class="rounded bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              Adicionar ao carrinho
+            </button>
+          </form>
+
+          <!-- Ficha técnica (valores de exemplo, confirmar com a MotaPrints) -->
+          <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Ficha técnica</caption>
+              <tbody class="divide-y divide-slate-200">
+                <tr><th scope="row" class="w-1/3 bg-slate-50 px-4 py-3 font-semibold">Materiais</th><td class="px-4 py-3">PLA, PETG ou TPU</td></tr>
+                <tr><th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Personalização</th><td class="px-4 py-3">Texto gravado, até 20 caracteres</td></tr>
+                <tr><th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Cores</th><td class="px-4 py-3">Preto, branco, azul e vermelho</td></tr>
+                <tr><th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Prazo de produção</th><td class="px-4 py-3">A confirmar com a MotaPrints</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Outros produtos -->
+      <section aria-labelledby="t-relacionados" class="mt-14">
+        <h2 id="t-relacionados" class="font-['Sora',sans-serif] text-2xl font-bold tracking-tight">Também te pode interessar</h2>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+          <li>
+            <a href="produto.html" class="block h-full overflow-hidden rounded-lg border border-slate-200 bg-white hover:shadow-md transition-shadow">
+              <div class="aspect-square bg-slate-200 flex items-center justify-center text-sm text-slate-500">Foto</div>
+              <div class="p-3 sm:p-4">
+                <h3 class="font-semibold leading-snug">Porta-chaves de clube</h3>
+                <p class="mt-1 font-semibold text-blue-700">5,50 €</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="produto.html" class="block h-full overflow-hidden rounded-lg border border-slate-200 bg-white hover:shadow-md transition-shadow">
+              <div class="aspect-square bg-slate-200 flex items-center justify-center text-sm text-slate-500">Foto</div>
+              <div class="p-3 sm:p-4">
+                <h3 class="font-semibold leading-snug">Tampa de motor</h3>
+                <p class="mt-1 font-semibold text-blue-700">60,00 €</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="produto.html" class="block h-full overflow-hidden rounded-lg border border-slate-200 bg-white hover:shadow-md transition-shadow">
+              <div class="aspect-square bg-slate-200 flex items-center justify-center text-sm text-slate-500">Foto</div>
+              <div class="p-3 sm:p-4">
+                <h3 class="font-semibold leading-snug">Suporte de telemóvel para Carro</h3>
+                <p class="mt-1 font-semibold text-blue-700">9,90 €</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ===== RODAPÉ (igual em todas as páginas; confirmar contactos) ===== -->
+    <footer class="bg-slate-900 text-slate-300">
+      <div
+        class="mx-auto max-w-6xl px-4 py-10 grid gap-8 text-sm sm:grid-cols-2 md:grid-cols-4"
+      >
+        <div>
+          <p class="font-semibold text-white">MotaPrints</p>
+          <p class="mt-2">Modelação e impressão 3D, feito em Portugal.</p>
+        </div>
+        <nav aria-label="Rodapé: navegação">
+          <p class="font-semibold text-white">Navegação</p>
+          <ul class="mt-2 flex flex-col gap-1">
+            <li><a class="hover:text-white" href="index.html">Início</a></li>
+            <li><a class="hover:text-white" href="sobre-nos.html">Sobre nós</a></li>
+            <li><a class="hover:text-white" href="catalogo.html">Catálogo</a></li>
+            <li><a class="hover:text-white" href="contactos.html">Contactos</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rodapé: categorias">
+          <p class="font-semibold text-white">Categorias</p>
+          <ul class="mt-2 flex flex-col gap-1">
+            <li><a class="hover:text-white" href="catalogo.html?categoria=motas">Motas</a></li>
+            <li><a class="hover:text-white" href="catalogo.html?categoria=carros">Carros</a></li>
+            <li><a class="hover:text-white" href="catalogo.html?categoria=mundial-2026">Mundial 2026</a></li>
+            <li><a class="hover:text-white" href="catalogo.html?categoria=porta-chaves">Porta-chaves</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="font-semibold text-white">Contacto</p>
+          <ul class="mt-2 flex flex-col gap-1">
+            <li>Instagram @motaprints</li>
+            <li>motaprints@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <p class="border-t border-slate-800 px-4 py-4 text-center text-xs text-slate-500">
+        Projeto de Aplicações Web · ISCAC · 2026/2027
+      </p>
+    </footer>
+  </body>
+</html>
