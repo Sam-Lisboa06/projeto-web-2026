@@ -115,7 +115,7 @@ function preco(float $valor): string
                   </td>
                   <td class="px-4 py-3 font-mono text-slate-600"><?= htmlspecialchars($produto['codigo']) ?></td>
                   <td class="px-4 py-3 text-slate-600"><?= htmlspecialchars($produto['categoria']) ?></td>
-                  <td class="px-4 py-3 text-slate-600"><?= htmlspecialchars(strtoupper(str_replace(',', ', ', $produto['materiais']))) ?></td>>
+                  <td class="px-4 py-3 text-slate-600"><?= htmlspecialchars(strtoupper(str_replace(',', ', ', $produto['materiais']))) ?></td>
                   <td class="px-4 py-3 text-right font-medium"><?= preco($produto['preco']) ?></td>
                   <td class="whitespace-nowrap px-4 py-3 text-right">
                     <a href="produto-editar.php?id=<?= (int) $produto['id'] ?>"

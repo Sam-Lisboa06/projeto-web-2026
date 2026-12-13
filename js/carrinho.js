@@ -2,29 +2,23 @@
 // Os artigos ficam guardados no navegador (localStorage), como texto JSON.
 // Este ficheiro é usado em duas páginas:
 //   produto.html  -> botão "Adicionar ao carrinho"
-//   carrinho.html -> lista de artigos, quantidades e total
+//   carrinho.html -> lista de artigos, remover, esvaziar e finalizar
 // Cada artigo: { id, nome, preco, material, cor, texto, quantidade }
-
-const CHAVE = 'carrinho';
 
 // ---------- Funções de apoio ----------
 
-// Lê o carrinho guardado. Se não houver nada (ou estiver estragado), devolve uma lista vazia.
+// Lê o carrinho guardado. Se ainda não há nada, devolve uma lista vazia.
 function lerCarrinho() {
-  const guardado = localStorage.getItem(CHAVE);
+  const guardado = localStorage.getItem('carrinho');
   if (guardado === null) {
     return [];
   }
-  try {
-    return JSON.parse(guardado);
-  } catch (erro) {
-    return [];
-  }
+  return JSON.parse(guardado); // de texto JSON para lista
 }
 
 // Guarda a lista de artigos como texto JSON
 function guardarCarrinho(artigos) {
-  localStorage.setItem(CHAVE, JSON.stringify(artigos));
+  localStorage.setItem('carrinho', JSON.stringify(artigos)); // de lista para texto JSON
 }
 
 // 4.5 -> "4,50 €"
@@ -50,7 +44,9 @@ if (formularioProduto !== null) {
   formularioProduto.addEventListener('submit', (evento) => {
     evento.preventDefault(); // impede a página de recarregar
 
-    const novo = {
+    const artigos = lerCarrinho();
+
+    artigos.push({
       id: formularioProduto.getAttribute('data-id'),
       nome: formularioProduto.getAttribute('data-nome'),
       preco: Number(formularioProduto.getAttribute('data-preco')),
@@ -58,26 +54,7 @@ if (formularioProduto !== null) {
       cor: formularioProduto.querySelector('#cor').value,
       texto: formularioProduto.querySelector('#texto').value.trim(),
       quantidade: Number(formularioProduto.querySelector('#quantidade').value),
-    };
-
-    const artigos = lerCarrinho();
-
-    // Se já existe um artigo igual (mesmo produto, material, cor e texto), soma a quantidade
-    let encontrado = false;
-    for (const artigo of artigos) {
-      if (
-        artigo.id === novo.id &&
-        artigo.material === novo.material &&
-        artigo.cor === novo.cor &&
-        artigo.texto === novo.texto
-      ) {
-        artigo.quantidade = artigo.quantidade + novo.quantidade;
-        encontrado = true;
-      }
-    }
-    if (!encontrado) {
-      artigos.push(novo);
-    }
+    });
 
     guardarCarrinho(artigos);
     document.querySelector('#aviso-carrinho').classList.remove('hidden');
@@ -130,26 +107,11 @@ function desenharCarrinho() {
           <h2 class="font-semibold">${escapar(artigo.nome)}</h2>
           <p class="mt-1 text-sm text-slate-600">${escapar(artigo.material.toUpperCase())} · ${escapar(artigo.cor)}</p>
           ${gravacao}
-          <p class="mt-2 text-sm text-slate-500">${formatarPreco(artigo.preco)} cada</p>
+          <p class="mt-2 text-sm text-slate-500">${artigo.quantidade} × ${formatarPreco(artigo.preco)}</p>
         </div>
         <div class="flex flex-col items-end justify-between gap-2">
-          <label>
-            <span class="sr-only">Quantidade de ${escapar(artigo.nome)}</span>
-            <input
-              type="number"
-              min="1"
-              max="20"
-              value="${artigo.quantidade}"
-              data-quantidade="${i}"
-              class="w-20 rounded border border-slate-300 px-2 py-1.5"
-            />
-          </label>
           <p class="font-semibold">${formatarPreco(subtotal)}</p>
-          <button
-            type="button"
-            data-remover="${i}"
-            class="text-sm text-red-700 underline hover:text-red-800"
-          >Remover</button>
+          <button type="button" data-remover="${i}" class="text-sm text-red-700 underline hover:text-red-800">Remover</button>
         </div>
       </li>`;
   }
@@ -158,28 +120,7 @@ function desenharCarrinho() {
   resumoArtigos.textContent = totalArtigos;
   resumoTotal.textContent = formatarPreco(total);
 
-  // Como a lista foi desenhada de novo, ligamos os eventos aos campos e botões novos
-
-  // Alterar a quantidade
-  const campos = listaCarrinho.querySelectorAll('input[data-quantidade]');
-  for (const campo of campos) {
-    campo.addEventListener('change', () => {
-      const indice = Number(campo.getAttribute('data-quantidade'));
-      let quantidade = Number(campo.value);
-      if (quantidade < 1) {
-        quantidade = 1;
-      }
-      if (quantidade > 20) {
-        quantidade = 20;
-      }
-      const lista = lerCarrinho();
-      lista[indice].quantidade = quantidade;
-      guardarCarrinho(lista);
-      desenharCarrinho();
-    });
-  }
-
-  // Remover um artigo
+  // Os botões "Remover" são novos (a lista foi desenhada de novo): ligamos-lhes o clique
   const botoes = listaCarrinho.querySelectorAll('button[data-remover]');
   for (const botao of botoes) {
     botao.addEventListener('click', () => {
@@ -194,13 +135,13 @@ function desenharCarrinho() {
 
 if (listaCarrinho !== null) {
   botaoEsvaziar.addEventListener('click', () => {
-    localStorage.removeItem(CHAVE);
+    localStorage.removeItem('carrinho');
     desenharCarrinho();
   });
 
   botaoFinalizar.addEventListener('click', () => {
     // Simulação: ainda não há servidor para guardar a encomenda
-    localStorage.removeItem(CHAVE);
+    localStorage.removeItem('carrinho');
     mensagem.textContent = 'Encomenda registada (simulação). Obrigado!';
     mensagem.classList.remove('hidden');
     desenharCarrinho();
