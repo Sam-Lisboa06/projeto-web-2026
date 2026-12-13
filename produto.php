@@ -1,3 +1,47 @@
+<?php
+// MotaPrints · produto.php?id=porta-chaves-nome
+// A página de produto lê o produto DIRETAMENTE da base de dados, pelo código que vem no endereço.
+//
+// - O código vem de $_GET['id']. Vai para a consulta como PARÂMETRO (prepare + execute),
+//   nunca colado no texto SQL: assim não há SQL injection.
+// - Se o produto não existir, mostra "Produto não encontrado" (e o estado 404).
+// - Os materiais e as cores estão na base como texto separado por vírgulas ("petg,pla"):
+//   o explode() transforma-os numa lista para fazer as opções dos <select>.
+// - O formulário leva o código, o nome e o preço em data-..., que o js/carrinho.js lê.
+
+$codigo  = $_GET['id'] ?? '';
+$produto = null;
+$erroBd  = '';
+
+try {
+    require __DIR__ . '/bd/ligacao.php';
+
+    if (is_string($codigo) && $codigo !== '') {
+        $sql = 'SELECT p.codigo, p.nome, p.preco, p.materiais, p.cores, p.foto, p.descricao, p.personalizavel
+                FROM produtos p
+                WHERE p.codigo = :codigo';
+        $consulta = $bd->prepare($sql);
+        $consulta->execute(['codigo' => $codigo]);
+        $produto = $consulta->fetch(); // false se não existir
+    }
+} catch (RuntimeException | PDOException $e) {
+    $erroBd = 'A página não está disponível neste momento.';
+}
+
+if ($erroBd === '' && !$produto) {
+    http_response_code(404);
+}
+
+// "petg,pla" -> ['petg', 'pla']
+$materiais = $produto ? explode(',', $produto['materiais']) : [];
+$cores     = $produto ? explode(',', $produto['cores']) : [];
+
+// 4.5 -> "4,50 €"
+function preco(float $valor): string
+{
+    return number_format($valor, 2, ',', ' ') . ' €';
+}
+?>
 <!doctype html>
 <html lang="pt-PT">
   <head>
@@ -7,11 +51,9 @@
       name="description"
       content="Produto impresso em 3D pela MotaPrints: escolhe o material e a cor."
     />
-    <title>Produto · MotaPrints</title>
+    <title><?= $produto ? htmlspecialchars($produto['nome']) : 'Produto' ?> · MotaPrints</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="js/menu.js" defer></script>
-    <script src="js/produtos.js" defer></script>
-    <script src="js/produto.js" defer></script>
     <script src="js/carrinho.js" defer></script>
   </head>
 
@@ -43,8 +85,8 @@
            class="block rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Início</a>
       </li>
       <li>
-        <a href="catalogo.html" aria-current="page"
-           class="block rounded px-3 py-1.5 bg-blue-50 text-blue-800 font-semibold">Catálogo</a>
+        <a href="catalogo.php" aria-current="page"
+           class="block rounded px-3 py-1.5 bg-blue-100 text-blue-800 font-semibold">Catálogo</a>
       </li>
       <li>
         <a href="sobre-nos.html"
@@ -97,51 +139,47 @@
       <nav aria-label="Trilho de navegação" class="text-sm text-slate-500">
         <a href="index.html" class="hover:underline">Início</a>
         <span aria-hidden="true"> › </span>
-        <a href="catalogo.html" class="hover:underline">Catálogo</a>
+        <a href="catalogo.php" class="hover:underline">Catálogo</a>
         <span aria-hidden="true"> › </span>
-        <span id="trilho-produto" aria-current="page">Produto</span>
+        <span aria-current="page"><?= $produto ? htmlspecialchars($produto['nome']) : 'Produto' ?></span>
       </nav>
 
-      <!-- Se o id do endereço não existir (preenchido por js/produto.js) -->
-      <div
-        id="produto-erro"
-        class="hidden mt-8 rounded-lg border border-slate-200 bg-white p-8 text-center"
-      >
-        <p class="text-lg font-semibold">Produto não encontrado.</p>
-        <a
-          href="catalogo.html"
-          class="mt-6 inline-block rounded bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-          >Voltar ao catálogo</a
-        >
-      </div>
+      <?php if ($erroBd !== ''): ?>
+        <p class="mt-8 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+          <?= htmlspecialchars($erroBd) ?>
+        </p>
 
-      <!-- O conteúdo é preenchido por js/produto.js com o produto do endereço -->
-      <div id="produto-conteudo" class="hidden">
+      <?php elseif (!$produto): ?>
+        <div class="mt-8 rounded-lg border border-slate-200 bg-white p-8 text-center">
+          <p class="text-lg font-semibold">Produto não encontrado.</p>
+          <a href="catalogo.php"
+             class="mt-6 inline-block rounded bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">Voltar ao catálogo</a>
+        </div>
+
+      <?php else: ?>
         <article class="mt-4 grid gap-8 lg:grid-cols-2">
           <!-- Foto -->
           <img
-            id="produto-foto"
-            src=""
-            alt=""
-            width="800"
-            height="800"
+            src="<?= htmlspecialchars($produto['foto']) ?>"
+            alt="<?= htmlspecialchars($produto['nome']) ?>"
+            width="800" height="800"
             class="aspect-square w-full rounded-lg bg-slate-200 object-cover"
           />
 
           <!-- Informação e opções de compra -->
           <div class="flex flex-col gap-5">
             <div>
-              <h1 id="produto-nome" class="text-3xl font-bold tracking-tight"></h1>
-              <p id="produto-preco" class="mt-2 text-2xl font-semibold text-blue-700"></p>
+              <h1 class="text-3xl font-bold tracking-tight"><?= htmlspecialchars($produto['nome']) ?></h1>
+              <p class="mt-2 text-2xl font-semibold text-blue-700"><?= preco($produto['preco']) ?></p>
             </div>
-            <p id="produto-descricao" class="max-w-prose text-slate-700"></p>
+            <p class="max-w-prose text-slate-700"><?= htmlspecialchars($produto['descricao']) ?></p>
 
-            <!-- Os data-... são preenchidos por js/produto.js e lidos por js/carrinho.js -->
+            <!-- Os data-... são lidos por js/carrinho.js ao adicionar ao carrinho -->
             <form
               id="form-produto"
-              data-id=""
-              data-nome=""
-              data-preco=""
+              data-id="<?= htmlspecialchars($produto['codigo']) ?>"
+              data-nome="<?= htmlspecialchars($produto['nome']) ?>"
+              data-preco="<?= htmlspecialchars((string) $produto['preco']) ?>"
               action="#"
               method="post"
               class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
@@ -149,16 +187,24 @@
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="flex flex-col gap-1">
                   <label for="material" class="font-semibold">Material</label>
-                  <select id="material" name="material" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"></select>
+                  <select id="material" name="material" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                    <?php foreach ($materiais as $material): ?>
+                      <option value="<?= htmlspecialchars($material) ?>"><?= htmlspecialchars(strtoupper($material)) ?></option>
+                    <?php endforeach; ?>
+                  </select>
                 </div>
                 <div class="flex flex-col gap-1">
                   <label for="cor" class="font-semibold">Cor</label>
-                  <select id="cor" name="cor" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"></select>
+                  <select id="cor" name="cor" required class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                    <?php foreach ($cores as $cor): ?>
+                      <option value="<?= htmlspecialchars($cor) ?>"><?= htmlspecialchars($cor) ?></option>
+                    <?php endforeach; ?>
+                  </select>
                 </div>
               </div>
 
-              <!-- Só aparece nos produtos personalizáveis -->
-              <div id="grupo-texto" class="hidden flex flex-col gap-1">
+              <!-- O campo existe sempre (o carrinho.js lê-o), mas só se vê nos produtos personalizáveis -->
+              <div id="grupo-texto" class="<?= $produto['personalizavel'] ? '' : 'hidden' ?> flex flex-col gap-1">
                 <label for="texto" class="font-semibold">Nome ou texto</label>
                 <input id="texto" name="texto" type="text" maxlength="20" placeholder="ex.: Miguel" class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
                 <p class="text-sm text-slate-500">Até 20 caracteres.</p>
@@ -176,32 +222,39 @@
                 Adicionar ao carrinho
               </button>
 
-              <p
-                id="aviso-carrinho"
-                role="status"
-                class="hidden rounded bg-green-50 p-3 text-sm text-green-800"
-              >
+              <p id="aviso-carrinho" role="status" class="hidden rounded bg-green-50 p-3 text-sm text-green-800">
                 Adicionado ao carrinho.
                 <a href="carrinho.html" class="font-semibold underline">Ver carrinho</a>
               </p>
             </form>
 
-            <!-- Ficha técnica (preenchida por js/produto.js) -->
+            <!-- Ficha técnica -->
             <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
               <table class="w-full text-left text-sm">
                 <caption class="sr-only">Ficha técnica</caption>
-                <tbody id="ficha-tecnica" class="divide-y divide-slate-200"></tbody>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <th scope="row" class="w-1/3 bg-slate-50 px-4 py-3 font-semibold">Material</th>
+                    <td class="px-4 py-3"><?= htmlspecialchars(strtoupper(implode(', ', $materiais))) ?></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Cores</th>
+                    <td class="px-4 py-3"><?= htmlspecialchars(implode(', ', $cores)) ?></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Personalização</th>
+                    <td class="px-4 py-3"><?= $produto['personalizavel'] ? 'Nome ou texto, até 20 caracteres' : 'Sem texto; escolhe só a cor' ?></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Prazo de produção</th>
+                    <td class="px-4 py-3">A confirmar com a MotaPrints</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>
         </article>
-
-        <!-- Outros produtos -->
-        <section aria-labelledby="t-relacionados" class="mt-14">
-          <h2 id="t-relacionados" class="text-2xl font-bold tracking-tight">Também te pode interessar</h2>
-          <ul id="relacionados" class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3"></ul>
-        </section>
-      </div>
+      <?php endif; ?>
     </main>
 
     <footer class="bg-slate-900 text-slate-300">
@@ -217,16 +270,16 @@
           <ul class="mt-2 flex flex-col gap-1">
             <li><a class="hover:text-white" href="index.html">Início</a></li>
             <li><a class="hover:text-white" href="sobre-nos.html">Sobre nós</a></li>
-            <li><a class="hover:text-white" href="catalogo.html">Catálogo</a></li>
+            <li><a class="hover:text-white" href="catalogo.php">Catálogo</a></li>
             <li><a class="hover:text-white" href="contactos.html">Contactos</a></li>
           </ul>
         </nav>
         <nav aria-label="Rodapé: categorias">
           <p class="font-semibold text-white">Categorias</p>
           <ul class="mt-2 flex flex-col gap-1">
-            <li><a class="hover:text-white" href="catalogo.html?categoria=motas">Motas</a></li>
-            <li><a class="hover:text-white" href="catalogo.html?categoria=carros">Carros</a></li>
-            <li><a class="hover:text-white" href="catalogo.html?categoria=porta-chaves">Porta-chaves</a></li>
+            <li><a class="hover:text-white" href="catalogo.php?categoria=motas">Motas</a></li>
+            <li><a class="hover:text-white" href="catalogo.php?categoria=carros">Carros</a></li>
+            <li><a class="hover:text-white" href="catalogo.php?categoria=porta-chaves">Porta-chaves</a></li>
           </ul>
         </nav>
         <div>

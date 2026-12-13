@@ -1,5 +1,5 @@
 // Catálogo: filtrar os produtos por categoria e material.
-// Cada <li> de produto tem data-categoria e data-material no HTML.
+// Cada <li> de produto tem data-categoria e data-material (gerados pelo PHP, a partir da base de dados).
 
 const botaoFiltros = document.querySelector('#filtros-botao');
 const painelFiltros = document.querySelector('#filtros-painel');
@@ -46,7 +46,14 @@ function aplicarFiltros() {
 
     // Se nenhuma caixa do grupo está marcada, esse grupo não filtra
     const categoriaOk = categorias.length === 0 || categorias.includes(categoria);
-    const materialOk = materiais.length === 0 || materiais.includes(material);
+
+    // O produto pode ter vários materiais ("petg,pla"): basta um deles estar marcado
+    let materialOk = materiais.length === 0;
+    for (const escolhido of materiais) {
+      if (material.split(',').includes(escolhido)) {
+        materialOk = true;
+      }
+    }
 
     if (categoriaOk && materialOk) {
       produto.classList.remove('hidden');

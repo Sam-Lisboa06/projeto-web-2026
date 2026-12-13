@@ -1,7 +1,6 @@
 <?php
-// MotaPrints Admin · entrar.php · Passo 1 de 2
-// Email + palavra-passe. Se estiverem certos, ainda NÃO entra:
-// gera um código, guarda-o na sessão e passa para verificar.php.
+// MotaPrints Admin · entrar.php
+// Email + palavra-passe. Se estiverem certos, a sessão fica iniciada e vai-se para o painel.
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/inc/sessao.php';
@@ -14,13 +13,7 @@ if (!empty($_SESSION['admin'])) {
 
 $email = '';
 $erro  = '';
-
-// Aviso deixado por outra página (ex.: código expirado). Mostra-se uma vez e apaga-se.
-$aviso = $_SESSION['aviso'] ?? '';
-unset($_SESSION['aviso']);
-if (isset($_GET['saiu'])) {
-    $aviso = 'Sessão terminada.';
-}
+$aviso = isset($_GET['saiu']) ? 'Sessão terminada.' : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
@@ -34,18 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Mensagem igual para os dois casos: não revela se o email existe.
         $erro = 'Email ou palavra-passe incorretos.';
     } else {
-        // Credenciais certas: gerar o código e "enviar o SMS".
-        $_SESSION['pendente'] = [
-            'codigo'     => (string) random_int(100000, 999999),
-            'expira'     => time() + CODIGO_VALIDADE,
-            'tentativas' => CODIGO_TENTATIVAS,
-        ];
-        header('Location: verificar.php');
+        // Credenciais certas: inicia a sessão do admin.
+        session_regenerate_id(true); // novo id de sessão ao mudar de privilégio
+        $_SESSION['admin'] = true;
+        header('Location: painel.php');
         exit;
     }
-} else {
-    // Abrir esta página (GET) recomeça o processo: anula um código pendente.
-    unset($_SESSION['pendente']);
 }
 ?>
 <!DOCTYPE html>
@@ -101,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <button type="submit" class="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-          Continuar
+          Entrar
         </button>
       </form>
 

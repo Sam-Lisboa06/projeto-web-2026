@@ -2,8 +2,6 @@
 // Ainda não há servidor que receba as mensagens: ao enviar, mostra-se uma confirmação (simulação).
 // Mais tarde, o action do formulário passa a apontar para um ficheiro PHP.
 
-const TAMANHO_MAXIMO = 10 * 1024 * 1024; // 10 MB, em bytes
-
 // Mostra uma mensagem num aviso que estava escondido
 function mostrarAviso(aviso, texto) {
   aviso.textContent = texto;
@@ -31,18 +29,6 @@ const formPedido = document.querySelector('#form-pedido');
 
 if (formPedido !== null) {
   const avisoPedido = document.querySelector('#aviso-pedido');
-  const campoFicheiro = document.querySelector('#ficheiro');
-  const erroFicheiro = document.querySelector('#erro-ficheiro');
-
-  // Ficheiro demasiado grande: avisa e limpa o campo
-  campoFicheiro.addEventListener('change', () => {
-    erroFicheiro.classList.add('hidden');
-    if (campoFicheiro.files.length > 0 && campoFicheiro.files[0].size > TAMANHO_MAXIMO) {
-      erroFicheiro.textContent = 'O ficheiro tem mais de 10 MB. Escolhe um mais pequeno.';
-      erroFicheiro.classList.remove('hidden');
-      campoFicheiro.value = '';
-    }
-  });
 
   formPedido.addEventListener('submit', (evento) => {
     evento.preventDefault();
