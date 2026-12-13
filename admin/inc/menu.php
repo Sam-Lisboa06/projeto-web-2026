@@ -27,8 +27,12 @@ $classeNormal = 'text-slate-300 hover:bg-slate-800 hover:text-white';
            class="block rounded px-3 py-2 <?= $paginaAtual === 'painel' ? $classeAtiva : $classeNormal ?>"
            <?= $paginaAtual === 'painel' ? 'aria-current="page"' : '' ?>>Painel</a>
       </li>
-      <li class="mt-3"><span class="block rounded px-3 py-2 text-slate-500">Produtos <span class="text-xs">· em breve</span></span></li>
-      <li><span class="block rounded px-3 py-2 text-slate-500">Encomendas <span class="text-xs">· em breve</span></span></li>
+      <li class="mt-3">
+        <a href="produtos.php"
+           class="block rounded px-3 py-2 <?= $paginaAtual === 'produtos' ? $classeAtiva : $classeNormal ?>"
+           <?= $paginaAtual === 'produtos' ? 'aria-current="page"' : '' ?>>Produtos</a>
+      </li>
+      
       <li class="mt-3">
         <a href="../index.html" class="block rounded px-3 py-2 <?= $classeNormal ?>">Ver o site</a>
       </li>

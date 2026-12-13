@@ -5,6 +5,15 @@
 require __DIR__ . '/inc/so-admin.php';
 
 $paginaAtual = 'painel';
+
+// quantos produtos há na base de dados? 
+$totalProdutos = '—';
+try {
+    require __DIR__ . '/inc/ligacao.php';
+    $totalProdutos = $bd->query('SELECT COUNT(*) FROM produtos')->fetchColumn();
+} catch (RuntimeException | PDOException $e) {
+    // sem base de dados: o painel abre na mesma
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-PT">
@@ -27,12 +36,11 @@ $paginaAtual = 'painel';
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
         <li class="rounded-lg border border-slate-200 bg-white p-6">
           <h2 class="font-semibold">Produtos</h2>
-          <p class="mt-1 text-sm text-slate-600">Gerir os produtos do catálogo. Em breve.</p>
+          <p class="mt-1 text-3xl font-bold"><?= htmlspecialchars((string) $totalProdutos) ?></p>
+          <p class="text-sm text-slate-600">no catálogo</p>
+          <a href="produtos.php" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">Ver produtos</a>
         </li>
-        <li class="rounded-lg border border-slate-200 bg-white p-6">
-          <h2 class="font-semibold">Encomendas</h2>
-          <p class="mt-1 text-sm text-slate-600">Ver as encomendas recebidas. Em breve.</p>
-        </li>
+        
       </ul>
     </main>
 
