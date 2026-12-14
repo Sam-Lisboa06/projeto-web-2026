@@ -21,17 +21,39 @@ $erroBd = '';
 try {
     require __DIR__ . '/inc/ligacao.php';
 
-    // --- POST: atualizar estado ---
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idTexto = $_POST['id'] ?? '';
-        $estado  = $_POST['estado'] ?? '';
+        $acao    = $_POST['acao'] ?? 'estado';
 
-        if (is_string($idTexto) && ctype_digit($idTexto) && isset(ESTADOS[$estado])) {
-            $update = $bd->prepare('UPDATE encomendas SET estado = :estado WHERE id = :id');
-            $update->execute(['estado' => $estado, 'id' => (int) $idTexto]);
-            $_SESSION['flash'] = 'Estado da encomenda #' . (int) $idTexto . ' atualizado.';
+        if (!is_string($idTexto) || !ctype_digit($idTexto)) {
+            $_SESSION['flash_erro'] = 'Encomenda inválida.';
+        } elseif ($acao === 'apagar') {
+            $id = (int) $idTexto;
+
+            // Se tiver ficheiro anexado, apaga-o primeiro da pasta admin/uploads/
+            $consulta = $bd->prepare('SELECT ficheiro FROM encomendas WHERE id = :id');
+            $consulta->execute(['id' => $id]);
+            $enc = $consulta->fetch();
+
+            if ($enc && $enc['ficheiro'] !== '') {
+                $caminhoFicheiro = __DIR__ . '/uploads/' . basename($enc['ficheiro']);
+                if (file_exists($caminhoFicheiro)) {
+                    unlink($caminhoFicheiro);
+                }
+            }
+
+            $delete = $bd->prepare('DELETE FROM encomendas WHERE id = :id');
+            $delete->execute(['id' => $id]);
+            $_SESSION['flash'] = 'Encomenda #' . $id . ' apagada.';
         } else {
-            $_SESSION['flash_erro'] = 'Dados inválidos.';
+            $estado = $_POST['estado'] ?? '';
+            if (isset(ESTADOS[$estado])) {
+                $update = $bd->prepare('UPDATE encomendas SET estado = :estado WHERE id = :id');
+                $update->execute(['estado' => $estado, 'id' => (int) $idTexto]);
+                $_SESSION['flash'] = 'Estado da encomenda #' . (int) $idTexto . ' atualizado.';
+            } else {
+                $_SESSION['flash_erro'] = 'Estado inválido.';
+            }
         }
 
         header('Location: encomendas.php');
@@ -93,6 +115,7 @@ function preco(float $valor): string
                 <th scope="col" class="px-4 py-3 font-medium">Artigos</th>
                 <th scope="col" class="px-4 py-3 text-right font-medium">Total</th>
                 <th scope="col" class="px-4 py-3 font-medium">Estado</th>
+                <th scope="col" class="px-4 py-3 text-right font-medium">Ações</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
@@ -136,6 +159,14 @@ function preco(float $valor): string
                               class="rounded bg-blue-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-800">
                         Guardar
                       </button>
+                    </form>
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-3 text-right">
+                    <form action="encomendas.php" method="post"
+                      onsubmit="return confirm('Tem a certeza que quer apagar esta encomenda?');">
+                    <input type="hidden" name="acao" value="apagar">
+                    <input type="hidden" name="id" value="<?= (int) $enc['id'] ?>">
+                    <button type="submit" class="text-xs font-medium text-red-700 hover:underline">Apagar</button>
                     </form>
                   </td>
                 </tr>
