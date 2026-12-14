@@ -9,6 +9,7 @@
 -- apagar primeiro a tabela que depende da outra
 DROP TABLE IF EXISTS produtos;
 DROP TABLE IF EXISTS categorias;
+DROP TABLE IF EXISTS encomendas;
 
 CREATE TABLE categorias (
   id      INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,4 +29,17 @@ CREATE TABLE produtos (
   descricao      TEXT    NOT NULL,
   personalizavel INTEGER NOT NULL DEFAULT 0 CHECK (personalizavel IN (0, 1)),  -- 1 = o cliente escreve um nome ou texto
   criado_em      TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE encomendas (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome      TEXT    NOT NULL,
+  email     TEXT    NOT NULL,
+  telefone  TEXT    NOT NULL DEFAULT '',
+  notas     TEXT    NOT NULL DEFAULT '',
+  artigos   TEXT    NOT NULL,
+  total     REAL    NOT NULL CHECK (total >= 0),
+  ficheiro  TEXT    NOT NULL DEFAULT '',
+  estado    TEXT    NOT NULL DEFAULT 'pendente' CHECK (estado IN ('pendente', 'em_processo', 'feita')),
+  criado_em TEXT    NOT NULL DEFAULT (datetime('now'))
 );

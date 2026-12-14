@@ -85,7 +85,7 @@ function preco(float $valor): string
       <?php else: ?>
         <p class="mt-1 text-slate-600"><?= count($produtos) ?> produtos</p>
 
-        //a tabela desliza na horizontal em ecrãs pequenos
+        <!-- a tabela desliza na horizontal em ecrãs pequenos -->
         <div class="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
           <table class="w-full text-sm">
             <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">

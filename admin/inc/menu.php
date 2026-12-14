@@ -30,6 +30,12 @@ $classeNormal = 'text-slate-300 hover:bg-slate-800 hover:text-white';
            class="block rounded px-3 py-2 <?= $paginaAtual === 'produtos' ? $classeAtiva : $classeNormal ?>"
            <?= $paginaAtual === 'produtos' ? 'aria-current="page"' : '' ?>>Produtos</a>
       </li>
+
+      <li>
+        <a href="encomendas.php"
+           class="block rounded px-3 py-2 <?= $paginaAtual === 'encomendas' ? $classeAtiva : $classeNormal ?>"
+           <?= $paginaAtual === 'encomendas' ? 'aria-current="page"' : '' ?>>Encomendas</a>
+      </li>
       
       <li class="mt-3">
         <a href="../index.html" class="block rounded px-3 py-2 <?= $classeNormal ?>">Ver o site</a>

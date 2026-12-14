@@ -133,18 +133,60 @@ function desenharCarrinho() {
   }
 }
 
+const blocoCheckout = document.querySelector('#bloco-checkout');
+const formCheckout = document.querySelector('#form-checkout');
+const inputItens = document.querySelector('#itens-carrinho');
+const inputFicheiro = document.querySelector('#ficheiro');
+const erroFicheiro = document.querySelector('#erro-ficheiro');
+const botaoCancelar = document.querySelector('#cancelar-checkout');
+const MAX_TAMANHO = 5 * 1024 * 1024; // 5 MB
+
 if (listaCarrinho !== null) {
   botaoEsvaziar.addEventListener('click', () => {
     localStorage.removeItem('carrinho');
+    blocoCheckout.classList.add('hidden');
     desenharCarrinho();
   });
 
+  // Mostra o formulário ao clicar em "Finalizar encomenda"
   botaoFinalizar.addEventListener('click', () => {
-    // Simulação: ainda não há servidor para guardar a encomenda
-    localStorage.removeItem('carrinho');
-    mensagem.textContent = 'Encomenda registada (simulação). Obrigado!';
-    mensagem.classList.remove('hidden');
-    desenharCarrinho();
+    blocoCheckout.classList.remove('hidden');
+    blocoCheckout.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  botaoCancelar.addEventListener('click', () => {
+    blocoCheckout.classList.add('hidden');
+  });
+
+  // Verifica o tamanho do ficheiro logo ao escolher
+  inputFicheiro.addEventListener('change', () => {
+    erroFicheiro.classList.add('hidden');
+    const ficheiro = inputFicheiro.files[0];
+    if (ficheiro && ficheiro.size > MAX_TAMANHO) {
+      erroFicheiro.textContent = 'O ficheiro tem de ter no máximo 5 MB.';
+      erroFicheiro.classList.remove('hidden');
+      inputFicheiro.value = '';
+    }
+  });
+
+  // Passa os artigos do localStorage para o formulário antes de enviar
+  formCheckout.addEventListener('submit', (evento) => {
+    const artigos = lerCarrinho();
+    const ficheiro = inputFicheiro.files[0];
+
+    if (artigos.length === 0) {
+      evento.preventDefault();
+      return;
+    }
+
+    if (ficheiro && ficheiro.size > MAX_TAMANHO) {
+      evento.preventDefault();
+      erroFicheiro.textContent = 'O ficheiro tem de ter no máximo 5 MB.';
+      erroFicheiro.classList.remove('hidden');
+      return;
+    }
+
+    inputItens.value = JSON.stringify(artigos);
   });
 
   desenharCarrinho();
