@@ -1,12 +1,7 @@
 <?php
-// Cria (ou recria) a base de dados bd/motaprints.sqlite a partir dos ficheiros SQL.
-//
-// Duas formas de correr:
-//   no terminal, na raiz do site:  php bd/criar-bd.php
-//   no browser, com o servidor PHP a correr:  http://localhost:8000/bd/criar-bd.php
-//
-// ATENÇÃO: apaga as tabelas e volta a pôr só os dados iniciais.
-// O que tiver sido acrescentado ou alterado no admin perde-se.
+// cria (ou recria) a base de dados bd/motaprints.sqlite a partir dos ficheiros SQL.
+//no terminal, na raiz do site:  php bd/criar-bd.php
+//no browser, com o servidor PHP a correr:  http://localhost:8000/bd/criar-bd.php
 
 $ficheiroBD = __DIR__ . '/motaprints.sqlite';
 

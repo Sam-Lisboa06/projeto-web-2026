@@ -1,6 +1,5 @@
 <?php
-// MotaPrints Admin · sair.php
-// Termina a sessão. Só aceita POST (o botão "Terminar sessão" do menu).
+// termina a sessão. Só aceita POST (o botão "Terminar sessão" do menu).
 
 require __DIR__ . '/inc/sessao.php';
 
@@ -11,6 +10,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// Quem chega aqui por link (GET) não termina nada: volta ao painel.
+// quem chega aqui por link (GET)  volta ao painel.
 header('Location: painel.php');
 exit;

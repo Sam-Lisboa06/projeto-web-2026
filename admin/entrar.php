@@ -1,6 +1,6 @@
 <?php
 // MotaPrints Admin · entrar.php
-// Email + palavra-passe. Se estiverem certos, a sessão fica iniciada e vai-se para o painel.
+// email + palavra-passe
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/inc/sessao.php';
@@ -24,10 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $erro = 'Indique um email válido.';
     } elseif (strtolower($email) !== ADMIN_EMAIL || !password_verify($passe, ADMIN_PASSE)) {
-        // Mensagem igual para os dois casos: não revela se o email existe.
         $erro = 'Email ou palavra-passe incorretos.';
     } else {
-        // Credenciais certas: inicia a sessão do admin.
+        // credenciais certas: inicia a sessão do admin.
         session_regenerate_id(true); // novo id de sessão ao mudar de privilégio
         $_SESSION['admin'] = true;
         header('Location: painel.php');

@@ -1,12 +1,8 @@
 <?php
-// MotaPrints Admin · produto-apagar.php?id=3 · Produtos: APAGAR
-//
-// Apagar é uma ação perigosa, por isso tem DOIS passos:
-// - GET : mostra uma página a perguntar "Tem a certeza?" (não apaga nada).
-// - POST: só quando se carrega no botão vermelho é que o DELETE corre.
-// Uma ligação normal (GET) nunca apaga: assim um endereço copiado, um rastreador
-// ou o botão "recuar" não conseguem apagar um produto por acidente.
-// Depois de apagar: PRG (mensagem flash e redirecionamento para produtos.php).
+// função de apagar um produto da bd
+// - GET : mostra uma página a perguntar "Tem a certeza?" 
+// - POST: só quando se confirma é que o DELETE corre.
+// depois de apagar: PRG (mensagem  e redirecionamento para produtos.php).
 
 require __DIR__ . '/inc/so-admin.php';
 
@@ -67,7 +63,7 @@ try {
     <main class="min-w-0 px-4 py-8 md:px-8">
       <div class="max-w-xl">
 
-        <p class="text-xs uppercase tracking-widest text-slate-500">Apagar</p>
+        <p class="text-xs uppercase text-slate-500">Apagar</p>
         <h1 class="text-3xl font-bold tracking-tight">Apagar produto</h1>
 
         <?php if ($erroBd !== ''): ?>

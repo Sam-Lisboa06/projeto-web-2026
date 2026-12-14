@@ -1,13 +1,11 @@
 <?php
-// MotaPrints · produto.php?id=porta-chaves-nome
-// A página de produto lê o produto DIRETAMENTE da base de dados, pelo código que vem no endereço.
+// lê o produto da base de dados, pelo código que vem no endereço.
 //
-// - O código vem de $_GET['id']. Vai para a consulta como PARÂMETRO (prepare + execute),
-//   nunca colado no texto SQL: assim não há SQL injection.
-// - Se o produto não existir, mostra "Produto não encontrado" (e o estado 404).
-// - Os materiais e as cores estão na base como texto separado por vírgulas ("petg,pla"):
+// - o código vem de $_GET['id']. Vai para a consulta como PARÂMETRO, para evitar SQL injection.
+// - se o produto não existir, mostra "Produto não encontrado".
+// - os materiais e as cores estão na base como texto separado por vírgulas ("petg,pla"):
 //   o explode() transforma-os numa lista para fazer as opções dos <select>.
-// - O formulário leva o código, o nome e o preço em data-..., que o js/carrinho.js lê.
+// - o formulário leva o código, o nome e o preço em data-..., que o js/carrinho.js lê.
 
 $codigo  = $_GET['id'] ?? '';
 $produto = null;
@@ -166,7 +164,7 @@ function preco(float $valor): string
             class="aspect-square w-full rounded-lg bg-slate-200 object-cover"
           />
 
-          <!-- Informação e opções de compra -->
+          <!-- informação e opções de compra -->
           <div class="flex flex-col gap-5">
             <div>
               <h1 class="text-3xl font-bold tracking-tight"><?= htmlspecialchars($produto['nome']) ?></h1>
@@ -174,7 +172,7 @@ function preco(float $valor): string
             </div>
             <p class="max-w-prose text-slate-700"><?= htmlspecialchars($produto['descricao']) ?></p>
 
-            <!-- Os data-... são lidos por js/carrinho.js ao adicionar ao carrinho -->
+            <!-- os data-... são lidos por js/carrinho.js ao adicionar ao carrinho -->
             <form
               id="form-produto"
               data-id="<?= htmlspecialchars($produto['codigo']) ?>"
@@ -203,7 +201,7 @@ function preco(float $valor): string
                 </div>
               </div>
 
-              <!-- O campo existe sempre (o carrinho.js lê-o), mas só se vê nos produtos personalizáveis -->
+              <!-- o campo existe sempre, mas só se vê nos produtos personalizáveis -->
               <div id="grupo-texto" class="<?= $produto['personalizavel'] ? '' : 'hidden' ?> flex flex-col gap-1">
                 <label for="texto" class="font-semibold">Nome ou texto</label>
                 <input id="texto" name="texto" type="text" maxlength="20" placeholder="ex.: Miguel" class="w-full rounded border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
@@ -228,7 +226,7 @@ function preco(float $valor): string
               </p>
             </form>
 
-            <!-- Ficha técnica -->
+            <!-- ficha técnica -->
             <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
               <table class="w-full text-left text-sm">
                 <caption class="sr-only">Ficha técnica</caption>

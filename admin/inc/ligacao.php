@@ -1,15 +1,10 @@
 <?php
-// MotaPrints Admin · inc/ligacao.php
-// Ligação à base de dados da MotaPrints (bd/motaprints.sqlite).
-//
-// Não escreve nada para o browser. Se a base não existir, lança uma exceção
-// e é a página que decide o que mostrar (try/catch).
-//
-// Uso:  require __DIR__ . '/inc/ligacao.php';   // fica disponível $bd
+// ligação à base de dados .sqlite
+// como usar: require __DIR__ . '/inc/ligacao.php';   // fica disponível $bd
 
 $caminhoBd = __DIR__ . '/../../bd/motaprints.sqlite';
 
-// Sem esta verificação, o PDO criava um ficheiro vazio no lugar da base.
+//   verificação, sem ela  o PDO cria um ficheiro vazio no lugar da base.
 if (!file_exists($caminhoBd)) {
     throw new RuntimeException('A base de dados não existe. Corre: php bd/criar-bd.php');
 }

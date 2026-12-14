@@ -1,19 +1,16 @@
 <?php
-// MotaPrints · catalogo.php
-// O catálogo lê os produtos DIRETAMENTE da base de dados (a mesma que o admin gere).
-// Tudo o que se cria, edita ou apaga no admin aparece aqui.
-//
-// - bd/ligacao.php liga à base (dentro de try/catch: se falhar, mostra um aviso).
-// - Um SELECT com JOIN traz cada produto com o código da sua categoria.
-// - O foreach desenha um cartão por produto. Os data-... de cada <li> são lidos por js/catalogo.js
-//   para filtrar. Um produto pode ter vários materiais ("petg,pla").
+// o catálogo lê os produtos  da base de dados que o admin gere.
+// - bd/ligacao.php liga à base de dados (dentro de try/catch: se falhar, mostra um aviso).
+// - um SELECT com JOIN traz cada produto com o código da sua categoria.
+// - o foreach desenha um cartão por produto. Os data-... de cada <li> são lidos por js/catalogo.js
+//   para filtrar. 
 // - catalogo.php?categoria=motas deixa essa categoria já marcada nos filtros.
 
 $categorias = [];
 $produtos   = [];
 $erroBd     = '';
 
-// Categoria pedida no endereço (só se for texto)
+// categoria pedida no endereço 
 $categoriaPedida = $_GET['categoria'] ?? '';
 if (!is_string($categoriaPedida)) {
     $categoriaPedida = '';
@@ -148,7 +145,7 @@ function preco(float $valor): string
       <?php endif; ?>
 
       <div class="mt-6 lg:grid lg:grid-cols-[16rem_1fr] lg:items-start lg:gap-8">
-        <!-- Filtros: botão recolhível em mobile, barra lateral a partir de lg -->
+        <!-- filtros: botão recolhível no telemóvel, barra lateral em ecrãs grandes -->
         <aside aria-label="Filtros">
           <button
             type="button"

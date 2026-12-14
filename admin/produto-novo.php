@@ -1,15 +1,12 @@
 <?php
-// MotaPrints Admin · produto-novo.php · Produtos: CRIAR
-//
-// O que esta página faz:
 // - GET: mostra o formulário vazio.
-// - POST: valida no servidor TUDO o que o HTML já valida (o HTML pode ser contornado).
-//   Erros junto a cada campo; os valores escritos voltam ao formulário.
+// - POST: valida no servidor  o que o HTML já valida 
+//   erros junto a cada campo; os valores escritos voltam ao formulário.
 // - Sem erros: INSERT com prepared statement.
-//   O código é UNIQUE na base: se já existir, o INSERT falha com PDOException
-//   (SQLSTATE 23000) e mostramos o erro no campo. Quem garante a regra é a base.
-// - Depois de gravar: PRG (Post/Redirect/Get). Guarda a mensagem na sessão
-//   e redireciona para produtos.php, que a mostra uma vez. Assim o F5 não volta a inserir.
+//    UNIQUE na base de dados: se já existir, o INSERT dá erro com PDOException
+//   (SQLSTATE 23000) 
+// - depois de gravar: PRG (Post/Redirect/Get). Guarda a mensagem na sessão
+//   e redireciona para produtos.php
 
 require __DIR__ . '/inc/so-admin.php';
 require __DIR__ . '/inc/produto-funcoes.php';
@@ -64,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
     }
 }
 
-// Variáveis do formulário (inc/produto-formulario.php)
+// variáveis do formulário (inc/produto-formulario.php)
 $acaoForm       = 'produto-novo.php';
 $textoBotao     = 'Criar produto';
 $codigoEditavel = true;

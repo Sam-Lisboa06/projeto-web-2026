@@ -1,6 +1,6 @@
 <?php
 // MotaPrints Admin · painel.php
-// Primeira página protegida. O require do so-admin.php vai SEMPRE em primeiro lugar.
+// require do so-admin.php vai  em primeiro lugar.
 
 require __DIR__ . '/inc/so-admin.php';
 

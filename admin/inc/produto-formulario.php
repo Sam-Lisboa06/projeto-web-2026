@@ -1,6 +1,5 @@
 <?php
-// MotaPrints Admin · inc/produto-formulario.php
-// O formulário do produto, partilhado por produto-novo.php e produto-editar.php.
+// formulário do produto, partilhado por produto-novo.php e produto-editar.php.
 //
 // Quem o inclui tem de definir, antes do require:
 //   $dados           os valores dos campos (array de dadosVazios() / lerFormulario())

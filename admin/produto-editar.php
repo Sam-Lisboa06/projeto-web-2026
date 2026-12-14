@@ -1,11 +1,8 @@
 <?php
-// MotaPrints Admin · produto-editar.php?id=3 · Produtos: EDITAR
-//
-// O que esta página faz:
-// - Lê o id do endereço e procura o produto na base (se não existir, volta à lista).
+// lê o id do endereço e procura o produto na base de dados (se não existir, volta à lista).
 // - GET: mostra o formulário já preenchido com os dados do produto.
 // - POST: valida no servidor e faz UPDATE com prepared statement.
-// - O código NÃO se altera (faz parte dos endereços e do carrinho): mostra-se, mas não se grava.
+// - o código nãose altera (faz parte dos endereços e do carrinho): mostra-se, mas não se grava.
 // - Depois de gravar: PRG (mensagem flash e redirecionamento para produtos.php).
 
 require __DIR__ . '/inc/so-admin.php';
@@ -13,7 +10,7 @@ require __DIR__ . '/inc/produto-funcoes.php';
 
 $paginaAtual = 'produtos';
 
-// --- 1. O id do endereço tem de ser um número ---
+// o id do endereço tem de ser um número 
 $idTexto = $_GET['id'] ?? '';
 if (!is_string($idTexto) || !ctype_digit($idTexto)) {
     $_SESSION['flash_erro'] = 'Produto inválido.';
@@ -28,7 +25,7 @@ $erroBd     = '';
 $categorias = [];
 $produto    = null;
 
-// --- 2. Ler o produto e as categorias ---
+// ler o produto e as categorias
 try {
     require __DIR__ . '/inc/ligacao.php';
 
@@ -41,14 +38,14 @@ try {
     $erroBd = 'Não foi possível ler a base de dados. ' . $e->getMessage();
 }
 
-// Sem erro de base e sem produto: não existe
+// sem erro de base e sem produto: não existe
 if ($erroBd === '' && !$produto) {
     $_SESSION['flash_erro'] = 'Esse produto não existe.';
     header('Location: produtos.php');
     exit;
 }
 
-// --- 3. Preencher o formulário com o que está na base ---
+//  preencher o formulário com o que está na base de dados
 if ($produto) {
     $dados = [
         'nome'           => $produto['nome'],
@@ -63,7 +60,7 @@ if ($produto) {
     ];
 }
 
-// --- 4. Gravar ---
+// gravar 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
     $dados           = lerFormulario($_POST);
     $dados['codigo'] = $produto['codigo']; // o código nunca vem do formulário
@@ -100,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
     }
 }
 
-// Variáveis do formulário (inc/produto-formulario.php)
+// variáveis do formulário (inc/produto-formulario.php)
 $acaoForm       = 'produto-editar.php?id=' . $id;
 $textoBotao     = 'Guardar alterações';
 $codigoEditavel = false;

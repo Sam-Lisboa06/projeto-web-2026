@@ -1,12 +1,10 @@
 <?php
-// MotaPrints Admin · inc/menu.php
-// Painel lateral de opções, igual em todas as páginas protegidas.
+// painel lateral de opções, igual em todas as páginas do admin
 //
-// Antes do require, cada página diz quem é:
+// antes do require, cada página diz quem é:
 //   $paginaAtual = 'painel';
 //   require __DIR__ . '/inc/menu.php';
-// e o menu destaca essa opção (classe diferente + aria-current="page").
-// As opções que ainda não têm página aparecem a cinzento, sem ligação.
+
 
 $paginaAtual = $paginaAtual ?? '';
 
@@ -39,7 +37,7 @@ $classeNormal = 'text-slate-300 hover:bg-slate-800 hover:text-white';
     </ul>
   </nav>
 
-  <!-- Terminar sessão é uma alteração: vai por POST, não por link -->
+  <!-- terminar sessão é uma alteração (POST-->
   <form action="sair.php" method="post" class="border-t border-slate-800 px-3 py-4">
     <button type="submit" class="w-full rounded px-3 py-2 text-left text-sm text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
       Terminar sessão

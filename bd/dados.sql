@@ -1,14 +1,13 @@
--- MotaPrints · Dados iniciais
--- Os mesmos produtos de js/produtos.js e do catalogo.html.
--- EXEMPLOS: confirmar descrições, cores e preços com a MotaPrints.
 
--- Categorias
+-- Os mesmos produtos de js/produtos.js e do catalogo.php.
+
+-- categorias
 INSERT INTO categorias (id, codigo, nome) VALUES
   (1, 'motas',        'Peças para motas'),
   (2, 'carros',       'Peças para carros'),
   (3, 'porta-chaves', 'Porta-chaves');
 
--- Produtos
+-- produtos
 INSERT INTO produtos (id, codigo, nome, categoria_id, preco, materiais, cores, foto, descricao, personalizavel) VALUES
   (1, 'tampa-motor',          'Tampa de motor personalizada',    1, 60.00, 'petg', 'Preto,Branco,Azul,Vermelho',
       'img/tampa_de_motor_personalizada.jpeg',

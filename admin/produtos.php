@@ -1,13 +1,10 @@
 <?php
-// MotaPrints Admin · produtos.php · Produtos: LISTA (ler) e ponto de partida do CRUD
-//
-// O que esta página faz:
-// - Liga à base (inc/ligacao.php) dentro de try/catch: se falhar, mostra um aviso.
-// - Lista todos os produtos com a categoria de cada um (JOIN).
-// - Botão "Novo produto" -> produto-novo.php
-// - Em cada linha: "Editar" -> produto-editar.php?id=...  e  "Apagar" -> produto-apagar.php?id=...
-// - Mensagens flash: as outras páginas guardam em $_SESSION['flash'] (sucesso) ou
-//   $_SESSION['flash_erro'] o texto e redirecionam para aqui; esta página mostra-o UMA vez e apaga-o.
+// - liga à base dee dados(inc/ligacao.php) dentro de try/catch: se falhar, mostra um aviso.
+// - lista todos os produtos com a categoria de cada um (JOIN).
+// - botão "Novo produto" - produto-novo.php
+// - Em cada linha: "Editar" - produto-editar.php?id=  e  "Apagar" -> produto-apagar.php?id=
+// - mensagens flash : as outras páginas guardam em $_SESSION['flash'] (sucesso) ou
+//   $_SESSION['flash_erro'] o texto e redirecionam para aqui; esta página mostra uma vez e apaga-o.
 
 require __DIR__ . '/inc/so-admin.php';
 
@@ -16,7 +13,7 @@ $paginaAtual = 'produtos';
 $produtos = [];
 $erroBd = '';
 
-// Mensagens deixadas por outras páginas (PRG). Lêem-se e apagam-se logo.
+// mensagens deixadas por outras páginas, lêem-se e apagam-se
 $flash     = $_SESSION['flash'] ?? '';
 $flashErro = $_SESSION['flash_erro'] ?? '';
 unset($_SESSION['flash'], $_SESSION['flash_erro']);
@@ -88,7 +85,7 @@ function preco(float $valor): string
       <?php else: ?>
         <p class="mt-1 text-slate-600"><?= count($produtos) ?> produtos</p>
 
-        <!-- A tabela desliza na horizontal em ecrãs pequenos -->
+        //a tabela desliza na horizontal em ecrãs pequenos
         <div class="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
           <table class="w-full text-sm">
             <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
