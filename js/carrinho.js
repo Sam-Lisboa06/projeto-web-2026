@@ -1,13 +1,9 @@
-// Carrinho de compras
-// Os artigos ficam guardados no navegador (localStorage), como texto JSON.
-// Este ficheiro é usado em duas páginas:
-//   produto.html  -> botão "Adicionar ao carrinho"
-//   carrinho.html -> lista de artigos, remover, esvaziar e finalizar
-// Cada artigo: { id, nome, preco, material, cor, texto, quantidade }
+// carrinho 
+// os artigos ficam guardados no navegador (localStorage), como texto JSON.
+// cada artigo: { id, nome, preco, material, cor, texto, quantidade }
 
-// ---------- Funções de apoio ----------
 
-// Lê o carrinho guardado. Se ainda não há nada, devolve uma lista vazia.
+// lê o carrinho guardado. Se ainda não há nada, devolve uma lista vazia.
 function lerCarrinho() {
   const guardado = localStorage.getItem('carrinho');
   if (guardado === null) {
@@ -26,7 +22,7 @@ function formatarPreco(valor) {
   return valor.toFixed(2).replace('.', ',') + ' €';
 }
 
-// Troca os caracteres especiais do HTML, para um texto escrito pelo cliente
+// troca os caracteres especiais do HTML, para um texto escrito pelo cliente
 // nunca ser interpretado como código (o equivalente ao htmlspecialchars do PHP)
 function escapar(texto) {
   return texto

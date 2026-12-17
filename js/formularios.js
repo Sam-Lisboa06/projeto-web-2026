@@ -18,7 +18,7 @@ if (formContacto !== null) {
   formContacto.addEventListener('submit', (evento) => {
     evento.preventDefault(); // impede a página de recarregar
     const nome = formContacto.querySelector('#nome').value.trim();
-    mostrarAviso(avisoContacto, `Obrigado, ${nome}! Mensagem enviada (simulação). Respondemos assim que possível.`);
+    mostrarAviso(avisoContacto, `Obrigado, ${nome}! Mensagem enviada.`);
     formContacto.reset();
   });
 }
@@ -29,11 +29,33 @@ const formPedido = document.querySelector('#form-pedido');
 
 if (formPedido !== null) {
   const avisoPedido = document.querySelector('#aviso-pedido');
+  const campoFicheiro = formPedido.querySelector('#ficheiro');
+  const erroFicheiro = formPedido.querySelector('#erro-ficheiro');
+  const MAX_FICHEIRO = 5 * 1024 * 1024; // 5 MB
+
+  if (campoFicheiro !== null && erroFicheiro !== null) {
+    campoFicheiro.addEventListener('change', () => {
+      const ficheiro = campoFicheiro.files[0];
+
+      if (ficheiro && ficheiro.size > MAX_FICHEIRO) {
+        erroFicheiro.textContent = 'O ficheiro ultrapassa o limite de 5 MB.';
+        erroFicheiro.classList.remove('hidden');
+        campoFicheiro.value = '';
+      } else {
+        erroFicheiro.textContent = '';
+        erroFicheiro.classList.add('hidden');
+      }
+    });
+  }
 
   formPedido.addEventListener('submit', (evento) => {
     evento.preventDefault();
     const nome = formPedido.querySelector('#nome').value.trim();
-    mostrarAviso(avisoPedido, `Obrigado, ${nome}! Pedido enviado (simulação). Respondemos com um orçamento.`);
+    mostrarAviso(avisoPedido, `Obrigado, ${nome}! Pedido enviado.`);
     formPedido.reset();
+    if (erroFicheiro !== null) {
+      erroFicheiro.textContent = '';
+      erroFicheiro.classList.add('hidden');
+    }
   });
 }

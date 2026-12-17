@@ -245,7 +245,7 @@ function preco(float $valor): string
                   </tr>
                   <tr>
                     <th scope="row" class="bg-slate-50 px-4 py-3 font-semibold">Prazo de produção</th>
-                    <td class="px-4 py-3">A confirmar com a MotaPrints</td>
+                    <td class="px-4 py-3">3 a 5 dias úteis</td>
                   </tr>
                 </tbody>
               </table>
