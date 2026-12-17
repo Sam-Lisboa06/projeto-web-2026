@@ -1,5 +1,5 @@
 
--- Os mesmos produtos de js/produtos.js e do catalogo.php.
+-- Os mesmos produtos de produto.php e do catalogo.php.
 
 -- categorias
 INSERT INTO categorias (id, codigo, nome) VALUES

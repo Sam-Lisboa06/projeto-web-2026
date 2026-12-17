@@ -18,6 +18,7 @@ try {
     // Contar o que ficou em cada tabela, para confirmar
     $categorias = $bd->query('SELECT COUNT(*) FROM categorias')->fetchColumn();
     $produtos   = $bd->query('SELECT COUNT(*) FROM produtos')->fetchColumn();
+    $encomendas = $bd->query('SELECT COUNT(*) FROM encomendas')->fetchColumn();
 
     $mensagem = "Base de dados criada: $categorias categorias e $produtos produtos.";
 } catch (PDOException $erro) {

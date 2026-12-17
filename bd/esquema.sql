@@ -1,7 +1,8 @@
 
--- duas tabelas: 
+-- três tabelas: 
 --   categorias - motas, carros, porta-chaves
 --   produtos   - os artigos do catálogo
+--   encomendas
 --
 -- cada produto pertence a 1 categoria (relação 1:N).
 -- a FOREIGN KEY garante que essa categoria existe.
@@ -13,13 +14,13 @@ DROP TABLE IF EXISTS encomendas;
 
 CREATE TABLE categorias (
   id      INTEGER PRIMARY KEY AUTOINCREMENT,
-  codigo  TEXT NOT NULL UNIQUE,   -- usado nos endereços e filtros: catalogo.html?categoria=motas
+  codigo  TEXT NOT NULL UNIQUE,   -- usado nos endereços e filtros: catalogo.php?categoria=motas
   nome    TEXT NOT NULL
 );
 
 CREATE TABLE produtos (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
-  codigo         TEXT    NOT NULL UNIQUE,   -- usado nos endereços: produto.html?id=porta-chaves-nome
+  codigo         TEXT    NOT NULL UNIQUE,   -- usado nos endereços: produto.php?id=porta-chaves-nome
   nome           TEXT    NOT NULL,
   categoria_id   INTEGER NOT NULL REFERENCES categorias(id),
   preco          REAL    NOT NULL CHECK (preco >= 0),
